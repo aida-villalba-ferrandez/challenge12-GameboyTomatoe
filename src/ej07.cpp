@@ -9,6 +9,20 @@ Network init_network(std::vector<int> const& layers, double r, Rng& rng) {
    Network net;
    net.W.push_back({});
    // ◉◉YOUR CODE◉◉
+   for(auto l{1uz};l<layers.size();l++)
+   {
+      auto const rows=static_cast<std::size_t>(layers[l-1]+1); //FIX F1: falta el const
+      auto const cols=static_cast<std::size_t>(layers[l]); //FIX F1: mismo motivo que el fix F1
+
+      Mat A(rows,Vec(cols));
+      for(auto &row:A){ //FIX E 1: cambiamos rows por A
+         for(auto &col:row)
+         {
+            col=r/std::sqrt(static_cast<double>(A.size()))*(2*rng.uniform()-1);
+         }
+      }
+      net.W.push_back(A);
+   }
    return net;
 }
 
