@@ -10,7 +10,7 @@ Deltas backward(Network const& net, Trace const& t, int label) {
    delta[L] = output_delta(t.x[L], label);
    for (auto l{L - 1}; l >= 1; l-=1) {
       auto const& W = net.W[l + 1];
-      delta[L] = Vec(t.s[l].size(), 0.0);
+      delta[l] = Vec(t.s[l].size(), 0.0);
 
       for (auto j{0uz}; j < delta[l].size(); j += 1) {
          auto sum{0.0};
