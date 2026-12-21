@@ -6,12 +6,14 @@ namespace ml {
 
 Splits prepare(Dataset const& d, int k, double val_fraction, double test_fraction,
                double max_ratio, Rng& rng) {
-   auto const st = fit_standardizer(d);
+   
    auto [rest, test] = split_by_match(d, test_fraction, rng);
    auto [train, val] = split_by_match(rest, val_fraction, rng);
+   auto const st = fit_standardizer(train); //esta linea debe ir detras de la separacion entre conjunto de train,validacion y test y ademas el parametro que recibe es incorrecto deberia ser train
    standardize(st, train);
    standardize(st, val);
-   return {balance(train, k, max_ratio, rng), balance(val, k, max_ratio, rng), test, st};
+   standardize(st,test); //esta linea falta, sin ella no estandarizamos el conjunto de test
+   return {balance(train, k, max_ratio, rng),val, test, st}; //el conjunto de validacion (val) debe devolverse sin equilibrar las clases
 }
 
 } // namespace ml
