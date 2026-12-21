@@ -10,7 +10,19 @@ Trace forward(Network const& net, Vec const& x) {
    Trace t;
    t.x.push_back(x);
    t.s.push_back({});
-   // ◉◉YOUR CODE◉◉
+
+   for (auto l{1uz}; l <= L; l += 1) {
+      auto const s = layer_signal(net.W[l], t.x[l - 1]);
+      Vec out;
+      
+      if (l < L) {
+         out.push_back(1.0);
+      }
+
+      t.s.push_back(s);
+      t.x.push_back(out);
+   }
+
    return t;
 }
 
